@@ -1,0 +1,152 @@
+/* GATE public site — draft. Palette and type follow the Texas A&M Arts & Sciences
+   department pages (artsci.tamu.edu): maroon #500000, dark maroon #3c0000,
+   Open Sans body, Oswald display. No university logo is used (trademark; needs brand approval). */
+:root {
+  --bg: #ffffff;
+  --band: #eeeeee;
+  --surface: #ffffff;
+  --ink: #000000;
+  --ink-soft: #1f1f1f;
+  --muted: #707070;
+  --rule: #d1d1d1;
+  --maroon: #500000;
+  --maroon-dark: #3c0000;
+  --maroon-rule: #732f2f;
+  --accent: var(--maroon);
+  --accent-soft: #f6f0f0;
+  --on-maroon: #fefefe;
+  --todo-bg: #fff6d6;
+  --todo-ink: #6a5300;
+  --sans: "Open Sans", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+  --display: "Oswald", "Arial Narrow", sans-serif;
+  --measure: 44rem;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--sans); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.draft-banner { background: var(--todo-bg); color: var(--todo-ink); font-size: 13px; text-align: center; padding: 6px 16px; }
+.todo {
+  background: var(--todo-bg); color: var(--todo-ink);
+  padding: 0 4px; border-radius: 3px; border: 1px dashed currentColor; font-size: 0.92em;
+}
+
+/* Header: dark top bar, grey identity band, maroon nav bar */
+.topbar { background: var(--maroon-dark); color: var(--on-maroon); }
+.topbar .inner {
+  max-width: 72rem; margin: 0 auto; padding: 8px 16px;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.topbar a { color: var(--on-maroon); text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+.band { background: var(--band); }
+.band .inner { max-width: 72rem; margin: 0 auto; padding: 22px 16px; }
+.brand { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); }
+.brand .mark {
+  background: var(--maroon); color: var(--on-maroon);
+  font: 500 1.7rem/1 var(--display); letter-spacing: 0.08em; padding: 14px 16px;
+}
+.brand .words { display: flex; flex-direction: column; }
+.brand .line1 { font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+.brand .line2 { font-size: 1.35rem; line-height: 1.25; color: var(--ink); }
+
+.navbar { background: var(--maroon); }
+.navbar ul {
+  list-style: none; margin: 0 auto; padding: 0 16px; max-width: 72rem;
+  display: flex; flex-wrap: wrap; gap: 0 4px;
+}
+.navbar a {
+  display: block; padding: 13px 12px; color: var(--on-maroon); text-decoration: none;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+.navbar a:hover { background: var(--maroon-dark); }
+.navbar a[aria-current="page"] { border-bottom-color: var(--on-maroon); }
+
+/* Content */
+main { max-width: 72rem; margin: 0 auto; padding: 40px 16px 64px; }
+.prose { max-width: var(--measure); }
+h1 {
+  font: 500 clamp(2.2rem, 5vw, 3rem)/1.1 var(--display); text-transform: uppercase;
+  color: var(--accent); margin: 0 0 32px; padding-bottom: 34px; position: relative;
+}
+h1::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 160px; height: 14px; background: var(--maroon-rule);
+}
+h2 { font: 400 1.75rem/1.25 var(--display); color: var(--accent); margin: 48px 0 12px; }
+h3 { font: 700 1.15rem/1.35 var(--sans); color: var(--accent); margin: 28px 0 6px; }
+.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 8px; }
+.eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+p, li { color: var(--ink-soft); }
+ul.plain { padding-left: 1.2em; }
+ul.plain li { margin: 6px 0; }
+
+/* Stages timeline */
+.stages { list-style: none; padding: 0; margin: 28px 0 0; max-width: 48rem; }
+.stages > li { position: relative; padding: 0 0 28px 36px; border-left: 2px solid var(--rule); margin-left: 8px; }
+.stages > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.stages > li::before {
+  content: ""; position: absolute; left: -9px; top: 5px; width: 16px; height: 16px;
+  background: var(--accent);
+}
+.stages .when { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stages h3 { margin: 2px 0 6px; }
+.stages p { margin: 0; }
+
+/* Cards */
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 20px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--maroon); padding: 20px 22px; }
+.card h3 { margin-top: 0; }
+.card p { margin: 0; font-size: 0.96rem; }
+.card a.more {
+  display: inline-block; margin-top: 14px; padding: 8px 14px; background: var(--maroon); color: var(--on-maroon);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+}
+.card a.more:hover { background: var(--maroon-dark); }
+
+.callout { border-left: 4px solid var(--maroon-rule); background: var(--accent-soft); padding: 14px 18px; margin: 32px 0; max-width: var(--measure); }
+.callout p { margin: 0; color: var(--ink); }
+
+/* People */
+.person { display: grid; grid-template-columns: 110px 1fr; gap: 22px; align-items: start; max-width: 48rem; }
+.avatar {
+  width: 110px; height: 110px; background: var(--band);
+  display: grid; place-items: center; font: 500 1.8rem var(--display); color: var(--accent);
+}
+.person h3 { margin: 0 0 2px; }
+.person .role { color: var(--muted); font-size: 0.95rem; margin: 0 0 8px; }
+.card.placeholder { border-style: dashed; border-top-style: solid; }
+.card.placeholder .avatar { width: 64px; height: 64px; font-size: 1.1rem; margin-bottom: 12px; }
+
+/* Footer */
+.site-footer { background: var(--maroon-dark); color: var(--on-maroon); margin-top: 24px; }
+.site-footer .inner {
+  max-width: 72rem; margin: 0 auto; padding: 28px 16px; font-size: 0.9rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+}
+.site-footer p { margin: 0; color: var(--on-maroon); }
+.site-footer .todo { font-size: 0.85rem; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .brand .mark { font-size: 1.35rem; padding: 12px; }
+  .brand .line2 { font-size: 1.1rem; }
+  .navbar a { padding: 10px 8px; font-size: 0.74rem; }
+  .person { grid-template-columns: 1fr; }
+}
+
+img.avatar.photo { object-fit: cover; display: block; max-width: 100%; }
+@media (max-width: 560px) { img.avatar.photo { width: 140px; height: 140px; } }
+
+.site-footer a { color: var(--on-maroon); text-decoration: underline; }
+.site-footer a:hover { text-decoration-thickness: 2px; }
+
+.card > .avatar { margin-bottom: 14px; }
+
+/* Proposed mentors: internal test site only. Remove each card before public launch unless that person agrees to be listed. */
+.proposed-note { max-width: var(--measure); background: var(--todo-bg); color: var(--todo-ink); border: 1px dashed currentColor; padding: 10px 14px; font-size: 0.92rem; }
+.card.proposed { border-style: dashed; border-top-style: solid; border-top-color: var(--todo-ink); }
+.card .badge { display: inline-block; margin-bottom: 8px; padding: 1px 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; background: var(--todo-bg); color: var(--todo-ink); border: 1px dashed currentColor; }
