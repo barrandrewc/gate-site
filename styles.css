@@ -78,6 +78,7 @@ h1::after {
 }
 h2 { font: 400 1.75rem/1.25 var(--display); color: var(--accent); margin: 48px 0 12px; }
 h3 { font: 700 1.15rem/1.35 var(--sans); color: var(--accent); margin: 28px 0 6px; }
+.tagline { font-weight: 600; color: var(--ink, inherit); margin-bottom: 14px; }
 .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 8px; }
 .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 p, li { color: var(--ink-soft); }
