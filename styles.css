@@ -151,3 +151,5 @@ img.avatar.photo { object-fit: cover; display: block; max-width: 100%; }
 .proposed-note { max-width: var(--measure); background: var(--todo-bg); color: var(--todo-ink); border: 1px dashed currentColor; padding: 10px 14px; font-size: 0.92rem; }
 .card.proposed { border-style: dashed; border-top-style: solid; border-top-color: var(--todo-ink); }
 .card .badge { display: inline-block; margin-bottom: 8px; padding: 1px 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; background: var(--todo-bg); color: var(--todo-ink); border: 1px dashed currentColor; }
+
+.site-footer .support { flex-basis: 100%; order: 1; }
